@@ -1,0 +1,92 @@
+{
+  "name": "Example_NFA",
+  "states": {
+    "q0": {
+      "x": 2,
+      "y": 10,
+      "is_final": false,
+      "is_start": true,
+      "transitions": {
+        "a": [
+          "q1"
+        ],
+        "b": [
+          "q2"
+        ],
+        "a,b": [
+          "q0"
+        ]
+      }
+    },
+    "q1": {
+      "x": 10,
+      "y": 2,
+      "is_final": false,
+      "is_start": false,
+      "transitions": {
+        "a": [
+          "q3"
+        ],
+        "\u03b5": [
+          "q2"
+        ]
+      }
+    },
+    "q2": {
+      "x": 10,
+      "y": 10,
+      "is_final": false,
+      "is_start": false,
+      "transitions": {
+        "b": [
+          "q3"
+        ]
+      }
+    },
+    "q3": {
+      "x": 10,
+      "y": 18,
+      "is_final": true,
+      "is_start": false,
+      "transitions": {}
+    }
+  },
+  "transitions": [
+    {
+      "from": "q0",
+      "to": "q1",
+      "label": "a"
+    },
+    {
+      "from": "q0",
+      "to": "q2",
+      "label": "b"
+    },
+    {
+      "from": "q1",
+      "to": "q3",
+      "label": "a"
+    },
+    {
+      "from": "q2",
+      "to": "q3",
+      "label": "b"
+    },
+    {
+      "from": "q0",
+      "to": "q0",
+      "label": "a,b"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "\u03b5"
+    }
+  ],
+  "alphabet": [
+    "a",
+    "a,b",
+    "b"
+  ],
+  "start_state": "q0"
+}

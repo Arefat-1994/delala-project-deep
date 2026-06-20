@@ -1,0 +1,92 @@
+{
+  "name": "DFA_of_Example_NFA",
+  "states": {
+    "{q0}": {
+      "x": 0,
+      "y": 0,
+      "is_final": false,
+      "is_start": true,
+      "transitions": {
+        "a": [
+          "{q1,q2}"
+        ],
+        "a,b": [
+          "{q0}"
+        ],
+        "b": [
+          "{q2}"
+        ]
+      }
+    },
+    "{q1,q2}": {
+      "x": 8,
+      "y": 0,
+      "is_final": false,
+      "is_start": false,
+      "transitions": {
+        "a": [
+          "{q3}"
+        ],
+        "b": [
+          "{q3}"
+        ]
+      }
+    },
+    "{q2}": {
+      "x": 16,
+      "y": 0,
+      "is_final": false,
+      "is_start": false,
+      "transitions": {
+        "b": [
+          "{q3}"
+        ]
+      }
+    },
+    "{q3}": {
+      "x": 24,
+      "y": 0,
+      "is_final": true,
+      "is_start": false,
+      "transitions": {}
+    }
+  },
+  "transitions": [
+    {
+      "from": "{q0}",
+      "to": "{q1,q2}",
+      "label": "a"
+    },
+    {
+      "from": "{q0}",
+      "to": "{q0}",
+      "label": "a,b"
+    },
+    {
+      "from": "{q0}",
+      "to": "{q2}",
+      "label": "b"
+    },
+    {
+      "from": "{q2}",
+      "to": "{q3}",
+      "label": "b"
+    },
+    {
+      "from": "{q1,q2}",
+      "to": "{q3}",
+      "label": "a"
+    },
+    {
+      "from": "{q1,q2}",
+      "to": "{q3}",
+      "label": "b"
+    }
+  ],
+  "alphabet": [
+    "a",
+    "a,b",
+    "b"
+  ],
+  "start_state": "{q0}"
+}
